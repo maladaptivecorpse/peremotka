@@ -1,0 +1,30 @@
+[
+  {
+    "name": "перемотка",
+    "url": "file:peremotka.csv"
+  },
+  {
+    "name": "ariana",
+    "url": "https://music.yandex.ru/playlists/62bed901-61a3-644a-87b7-da60ace13e15"
+  },
+  {
+    "name": "billie <3",
+    "url": "https://music.yandex.ru/playlists/f1d9d5d5-cda4-77b7-8096-92c469d083c3"
+  },
+  {
+    "name": "brat summer",
+    "url": "file:brat_summer.csv"
+  },
+  {
+    "name": "silent hill core",
+    "url": "file:silent_hill_core.csv"
+  },
+  {
+    "name": "K-pop",
+    "url": "file:kpop.csv"
+  },
+  {
+    "name": "melancholy",
+    "url": "file:melancholy.csv"
+  }
+]
