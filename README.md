@@ -2,7 +2,7 @@
 
 Игра для Windows на компанию до 10 человек: угадывайте песни друг друга по короткому отрывку или играйте в мафию.
 
-**[Скачать последнюю версию](https://github.com/bladik1337-prog/peremotka/releases/latest)**
+**[Скачать последнюю версию](https://github.com/maladaptivecorpse/peremotka/releases/latest)**
 
 1. Скачай файл `Peremotka-….exe` и запусти его. Игра установится сама и создаст ярлык на рабочем столе.
 2. Windows может показать синее окно, потому что у игры нет платной подписи: «Подробнее» → «Выполнить в любом случае».
@@ -14,10 +14,10 @@
 
 Весь код игры лежит здесь. Начиная с версии 1.5.2 установщик собирает не автор на своём компьютере, а сервер GitHub из этого кода, и сам это подтверждает.
 
-- **Подтверждения** собраны на странице [Attestations](https://github.com/bladik1337-prog/peremotka/attestations): там видно, из какого коммита получен файл.
+- **Подтверждения** собраны на странице [Attestations](https://github.com/maladaptivecorpse/peremotka/attestations): там видно, из какого коммита получен файл.
 - **Проверить свой файл** можно программой [GitHub CLI](https://cli.github.com):
   ```
-  gh attestation verify Peremotka-1.5.2.exe -R bladik1337-prog/peremotka
+  gh attestation verify Peremotka-1.5.3.exe -R maladaptivecorpse/peremotka
   ```
 - **Собрать самому:** нужны Windows и Node.js 24.
   ```

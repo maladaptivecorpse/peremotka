@@ -69,5 +69,5 @@ Steam будет показывать, что ты играешь в Spacewar. �
 - На монеты можно купить рамки, стиль имени, звания и кассеты.
 - Профиль хранится на твоём компьютере.
 
-Исходный код: https://github.com/bladik1337-prog/peremotka, лицензия GPL-3.0.
+Исходный код: https://github.com/maladaptivecorpse/peremotka, лицензия GPL-3.0.
 Звуки пощёчин: Freesound.org, лицензия CC0. Авторы: peridactyloptrix, pfranzen, magicjoshua, p1xol, khenshom.

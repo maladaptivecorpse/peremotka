@@ -1,7 +1,7 @@
 {
   "name": "peremotka",
   "productName": "Peremotka",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Угадай песню с друзьями: онлайн через Steam",
   "main": "src/main/main.js",
   "scripts": {
@@ -12,8 +12,8 @@
   },
   "private": true,
   "license": "SEE LICENSE IN README.md",
-  "author": "bladik1337-prog",
-  "repository": "github:bladik1337-prog/peremotka",
+  "author": "maladaptivecorpse",
+  "repository": "github:maladaptivecorpse/peremotka",
   "dependencies": {
     "steamworks.js": "^0.4.0",
     "ws": "^8.23.4"
