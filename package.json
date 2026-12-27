@@ -1,7 +1,7 @@
 {
   "name": "peremotka",
   "productName": "Peremotka",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Угадай песню с друзьями: онлайн через Steam",
   "main": "src/main/main.js",
   "scripts": {

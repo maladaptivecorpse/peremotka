@@ -12,20 +12,20 @@ const run = () => { const p = spawn(exe, ['--mute-audio'], { stdio: 'ignore', en
 // Вписывает путь, жмёт «Установить» и возвращает текст ошибки
 const UI = `Add-Type -A UIAutomationClient,UIAutomationTypes,System.Drawing; $A=[Windows.Automation.AutomationElement]
 Add-Type -Name U -Namespace W -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,int m,IntPtr w,IntPtr l); [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr SendMessage(IntPtr h,int m,IntPtr w,string l);'
-function Els($cls){ $w.FindAll('Descendants',[Windows.Automation.Condition]::TrueCondition) | ? { $_.Current.ClassName -like "*.$cls.*" } }
-$w=$null; for($i=0;$i -lt 60 -and !($w -and (Els 'BUTTON'));$i++){ Start-Sleep -m 200; $w=$A::RootElement.FindFirst('Children',(New-Object Windows.Automation.PropertyCondition($A::ProcessIdProperty,[int]$env:ID))) }
+function Els($cls){ $w.FindAll('Descendants',[Windows.Automation.Condition]::TrueCondition) | ? { $_.Current.ClassName -match $cls } }
+$w=$null; for($i=0;$i -lt 60 -and !($w -and (Els 'Button$'));$i++){ Start-Sleep -m 200; $k=@(Get-CimInstance Win32_Process -Filter "ParentProcessId=$env:ID" | % { [int]$_.ProcessId }); $w=$A::RootElement.FindAll('Children',[Windows.Automation.Condition]::TrueCondition) | ? { $k -contains $_.Current.ProcessId -and $_.Current.ClassName -eq 'TWizardForm' } | select -First 1 }
 if(!$w){ 'нет окна'; exit 0 }
-if($env:TO){ $e=Els 'EDIT' | select -First 1; [void][W.U]::SendMessage([IntPtr]$e.Current.NativeWindowHandle,0xC,[IntPtr]::Zero,$env:TO) }
+if($env:TO){ $e=Els 'Edit$' | select -First 1; [void][W.U]::SendMessage([IntPtr]$e.Current.NativeWindowHandle,0xC,[IntPtr]::Zero,$env:TO) }
 if($env:SHOT){ $r=$w.Current.BoundingRectangle; $b=New-Object Drawing.Bitmap([int]$r.Width,[int]$r.Height); [Drawing.Graphics]::FromImage($b).CopyFromScreen([int]$r.X,[int]$r.Y,0,0,$b.Size); $b.Save($env:SHOT) }
-$b=Els 'BUTTON' | ? { $_.Current.Name -eq $env:BTN } | select -First 1; [void][W.U]::PostMessage([IntPtr]$b.Current.NativeWindowHandle,0xF5,[IntPtr]::Zero,[IntPtr]::Zero); Start-Sleep -m 500
-try { Els 'STATIC' | % { $_.Current.Name } } catch { '' }; exit 0`;
+$b=Els 'Button$' | ? { $_.Current.Name.Replace('&','') -eq $env:BTN } | select -First 1; [void][W.U]::PostMessage([IntPtr]$b.Current.NativeWindowHandle,0xF5,[IntPtr]::Zero,[IntPtr]::Zero); Start-Sleep -m 500
+try { Els 'Static(Text)?$' | % { $_.Current.Name }; Els 'Button$' | ? { $_.Current.Name -eq 'OK' } | % { [void][W.U]::PostMessage([IntPtr]$_.Current.NativeWindowHandle,0xF5,[IntPtr]::Zero,[IntPtr]::Zero); Start-Sleep -m 300 } } catch { '' }; exit 0`;
 const ui = (p, BTN, TO = '', SHOT = '') => ps(UI, { ID: String(p.pid), BTN, TO, SHOT });
 const must = (x, t) => { if (!x) throw new Error(t); console.log('ок:', t); };
 const opened = async (n) => { for (let i = 0; i < 200 && pids().length < n; i++) await sleep(200); return pids().length >= n; };
 (async () => {
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(mine, { recursive: true }); fs.writeFileSync(path.join(mine, 'важное.txt'), 'x'); clean();
-  let p = run(); ui(p, 'Отмена', '', path.join(dir, 'окно.png')); await sleep(800);
-  must(p.exitCode === 0 && !fs.existsSync(path.join(dir, 'обычная', 'Peremotka')), 'отмена ничего не ставит');
+  let p = run(); ui(p, 'Отмена', '', path.join(dir, 'окно.png')); for (let i = 0; i < 50 && p.exitCode === null; i++) await sleep(100);
+  must(p.exitCode !== null && !fs.existsSync(path.join(dir, 'обычная', 'Peremotka')), 'отмена ничего не ставит');
   p = run();
   must(/полный путь/.test(ui(p, 'Установить', 'игры')), 'неполный путь не принимается');
   must(/администратора/.test(ui(p, 'Установить', 'C:\\Windows\\Peremotka')), 'папка без доступа не принимается');
@@ -40,5 +40,10 @@ const opened = async (n) => { for (let i = 0; i < 200 && pids().length < n; i++)
   fs.writeFileSync(path.join(game, 'installed.txt'), '1.0.0 old'); run();
   must(await opened(1) && !fs.readFileSync(path.join(game, 'installed.txt'), 'utf8').startsWith('1.0.0'), 'обновление в ту же папку без вопросов');
   must(!fs.existsSync(path.join(dir, 'обычная')) && fs.readdirSync(mine).sort().join() === 'Peremotka,важное.txt', 'лишних папок нет');
+  await sleep(1000); stop(); await sleep(1000);
+  const un = path.join(game, 'unins000.exe'); must(fs.existsSync(un), 'есть удаление');
+  spawn(un, ['/VERYSILENT', '/SUPPRESSMSGBOXES'], { stdio: 'ignore', env: { ...process.env, PEREMOTKA_TEST: path.join(dir, 'обычная') } });
+  for (let i = 0; i < 100 && fs.existsSync(game); i++) await sleep(200);
+  must(!fs.existsSync(game) && fs.existsSync(path.join(mine, 'важное.txt')), 'удаление убирает только игру');
   console.log('ГОТОВО');
-})().catch((e) => { console.log('СБОЙ', e.message); process.exitCode = 1; }).finally(() => { started.forEach((p) => p.exitCode === null && p.kill()); stop(); clean(); });
+})().catch((e) => { console.log('СБОЙ', e.message); process.exitCode = 1; }).finally(() => { started.forEach((p) => { if (p.exitCode === null) try { execFileSync('taskkill', ['/PID', String(p.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* уже закрыт */ } }); stop(); clean(); });

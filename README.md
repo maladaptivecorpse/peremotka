@@ -17,7 +17,7 @@
 - **Подтверждения** собраны на странице [Attestations](https://github.com/maladaptivecorpse/peremotka/attestations): там видно, из какого коммита получен файл.
 - **Проверить свой файл** можно программой [GitHub CLI](https://cli.github.com):
   ```
-  gh attestation verify Peremotka-1.5.3.exe -R maladaptivecorpse/peremotka
+  gh attestation verify Peremotka-1.5.4.exe -R maladaptivecorpse/peremotka
   ```
 - **Собрать самому:** нужны Windows и Node.js 24.
   ```
@@ -25,7 +25,7 @@
   npm test
   npm run build
   ```
-  Установщик появится в папке `dist`. Байт в байт он не совпадёт: внутри архива записано время сборки.
+  Установщик появится в папке `dist`. Его делает [Inno Setup](https://jrsoftware.org/isinfo.php): скрипт сборки сам скачает официальную версию и сверит контрольную сумму. Байт в байт он не совпадёт: внутри архива записано время сборки.
 
 После сборки автор дописывает в конец файла 72 байта: подпись, по которой установленная игра узнаёт настоящее обновление. Ключ от неё есть только у автора. [Отдельная проверка](.github/workflows/proof.yml) следит, чтобы больше в файле ничего не изменилось.
 
