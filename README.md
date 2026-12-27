@@ -15,6 +15,7 @@
 Весь код игры лежит здесь. Начиная с версии 1.5.2 установщик собирает не автор на своём компьютере, а сервер GitHub из этого кода, и сам это подтверждает.
 
 - **Подтверждения** собраны на странице [Attestations](https://github.com/bladik1337-prog/peremotka/attestations): там видно, из какого коммита получен файл.
+- **Антивирусы:** ссылка на проверку VirusTotal есть в описании [каждого релиза](https://github.com/bladik1337-prog/peremotka/releases), начиная с 1.5.2.
 - **Проверить свой файл** можно программой [GitHub CLI](https://cli.github.com):
   ```
   gh attestation verify Peremotka-1.5.2.exe -R bladik1337-prog/peremotka
